@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS */
+:root {
+  --transition-default: 300ms ease;
+  --transition-fast: 150ms ease;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --primary: #4b2e2a;
+  --secondary: #f5f0e6;
+  --accent: #d4af37;
+  --muted: #f3f4f6;
+  --border: #e5e7eb;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #f5f0e6;
+  --primary: #d4af37;
+  --secondary: #4b2e2a;
+  --accent: #fbbf24;
+  --muted: #374151;
+  --border: #4b5563;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Glass morphism */
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-glass;
+}
+
+/* Custom cursor styles */
+.cursor-coffee {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%234B2E2A"><path d="M12 2a6.1 6.1 0 0 0-4.2 1.7l-.8-.4a.5.5 0 0 0-.6.3l-.4.8a.5.5 0 0 0 .3.6l1.1.6a.5.5 0 0 0 .6-.3l.8-.4a6.1 6.1 0 0 0 4.2-1.7A6 6 0 0 0 12 2zm0 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.cursor-coffee.expanded {
+  width: 36px;
+  height: 36px;
+}
+
+.cursor-coffee.magnetic {
+  transition: transform 0.1s ease-out;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-coffee-brown to-gold;
+}
+
+/* Animated gradient background */
+.animated-bg {
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+.page-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+/* Button Utilities */
+.btn-primary {
+  @apply bg-primary text-white px-6 py-2.5 rounded-full font-medium hover:scale-105 active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg inline-block text-center;
+}
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
+.btn-secondary {
+  @apply bg-secondary text-primary px-6 py-2.5 rounded-full font-medium hover:scale-105 active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg inline-block text-center;
+}
+.btn-secondary:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--secondary);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
